@@ -1,0 +1,39 @@
+name: Sync formulae
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  # A tool's release job may trigger an immediate sync instead of waiting.
+  repository_dispatch:
+    types: [sync-formulae]
+permissions:
+  contents: write
+concurrency:
+  group: sync
+jobs:
+  sync:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/sync.sh
+      - name: Check the formulae
+        if: steps.sync.outputs.changed != ''
+        run: |
+          taps="$(brew --repository)/Library/Taps/ekgf"
+          mkdir -p "$taps" && ln -sfn "$GITHUB_WORKSPACE" "$taps/homebrew-tap" || exit $?
+          # Newer Homebrew refuses formulae from untrusted taps; older has no `trust`.
+          brew trust ekgf/tap 2>/dev/null || true
+          brew style ekgf/tap || exit $?
+      - name: Commit
+        if: steps.sync.outputs.changed != ''
+        env:
+          CHANGED: ${{ steps.sync.outputs.changed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Formula || exit $?
+          git commit -m "chore(formula): update ${CHANGED}" || exit $?
+          git push || exit $?
