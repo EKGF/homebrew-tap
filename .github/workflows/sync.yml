@@ -8,6 +8,7 @@ on:
     types: [sync-formulae]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: sync
 jobs:
@@ -37,3 +38,8 @@ jobs:
           git add Formula || exit $?
           git commit -m "chore(formula): update ${CHANGED}" || exit $?
           git push || exit $?
+      - name: Install and test the updated formulae
+        if: steps.sync.outputs.changed != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run test.yml --repo "$GITHUB_REPOSITORY" --ref main || exit $?
