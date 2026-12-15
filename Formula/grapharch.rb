@@ -6,19 +6,19 @@ class Grapharch < Formula
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/EKGF/grapharch/releases/download/v0.2.64/grapharch-aarch64-apple-darwin.zip"
-      sha256 "166692dd3bb7c43cfc706c520bb4286f901d6eb4e6741943c4fe97a1e69d46b4"
+      url "https://github.com/EKGF/grapharch/releases/download/v0.2.67/grapharch-aarch64-apple-darwin.zip"
+      sha256 "a3c0a4dc3c056c987676a31ef8c992ac65bbc2114785c9f12028acaad9c9f45a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/EKGF/grapharch/releases/download/v0.2.64/grapharch-aarch64-unknown-linux-gnu.zip"
-      sha256 "f1ead435d1e91cf20cfaf89e59c3fa23793ccfe4688d51b035abb5e8196bc935"
+      url "https://github.com/EKGF/grapharch/releases/download/v0.2.67/grapharch-aarch64-unknown-linux-gnu.zip"
+      sha256 "b787672e5f8843bc72c8d98488ea1c6fa51a2956c23dfc9ca3bc1f78fc7d4e71"
     end
     on_intel do
-      url "https://github.com/EKGF/grapharch/releases/download/v0.2.64/grapharch-x86_64-unknown-linux-gnu.zip"
-      sha256 "703436d76140c39a1b03e96baf05b86a6420cffa2d21ff715669948d2e77ead6"
+      url "https://github.com/EKGF/grapharch/releases/download/v0.2.67/grapharch-x86_64-unknown-linux-gnu.zip"
+      sha256 "4b6dcfdd5ed81e7b96e6bc3c3998d0c6027d0cbef38869f82d77ed4d00fda74f"
     end
   end
 
