@@ -1,24 +1,24 @@
 class Grapharch < Formula
   desc "Publish documentation websites, specifications, and PDFs from a knowledge graph"
-  homepage "https://ekgf.github.io/grapharch/"
+  homepage "https://ekgf.org/grapharch/"
   license "MIT"
 
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/EKGF/grapharch/releases/download/v0.2.67/grapharch-aarch64-apple-darwin.zip"
-      sha256 "a3c0a4dc3c056c987676a31ef8c992ac65bbc2114785c9f12028acaad9c9f45a"
+      url "https://github.com/EKGF/grapharch/releases/download/v0.2.68/grapharch-aarch64-apple-darwin.zip"
+      sha256 "01272856946aebc7b803254c26b67b7143fcbab33856161712c8aac9efefb73f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/EKGF/grapharch/releases/download/v0.2.67/grapharch-aarch64-unknown-linux-gnu.zip"
-      sha256 "b787672e5f8843bc72c8d98488ea1c6fa51a2956c23dfc9ca3bc1f78fc7d4e71"
+      url "https://github.com/EKGF/grapharch/releases/download/v0.2.68/grapharch-aarch64-unknown-linux-gnu.zip"
+      sha256 "328559a63448cf737441085805cd3aac7ef0215e2dc223e9b4409751068d0b35"
     end
     on_intel do
-      url "https://github.com/EKGF/grapharch/releases/download/v0.2.67/grapharch-x86_64-unknown-linux-gnu.zip"
-      sha256 "4b6dcfdd5ed81e7b96e6bc3c3998d0c6027d0cbef38869f82d77ed4d00fda74f"
+      url "https://github.com/EKGF/grapharch/releases/download/v0.2.68/grapharch-x86_64-unknown-linux-gnu.zip"
+      sha256 "eb4ed2b9dc27f88f6c8e42889a0186f79a6f33f90df83f208481352d67b073e9"
     end
   end
 
