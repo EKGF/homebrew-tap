@@ -1,12 +1,17 @@
 name: Test
+# Changes to this repository itself. New versions of the tools are tested
+# before they are committed: see update.yml.
 on:
   pull_request:
-  push:
-    branches: [main]
-  # Sync formulae starts this after it commits, because pushes made with
-  # GITHUB_TOKEN do not trigger workflows.
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s scripts -p 'test_fetch_formula.py'
   formulae:
     strategy:
       fail-fast: false
@@ -18,13 +23,8 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@main
       - name: Style, install and test each formula
         run: |
-          taps="$(brew --repository)/Library/Taps/ekgf"
-          mkdir -p "$taps" && ln -sfn "$GITHUB_WORKSPACE" "$taps/homebrew-tap" || exit $?
-          # Newer Homebrew refuses formulae from untrusted taps; older has no `trust`.
-          brew trust ekgf/tap 2>/dev/null || true
-          brew style ekgf/tap || exit $?
-          for f in Formula/*.rb; do
-              name=$(basename "$f" .rb)
-              brew install "ekgf/tap/$name" || exit $?
-              brew test "ekgf/tap/$name" || exit $?
+          for formula in Formula/*.rb; do
+              name=$(basename "$formula" .rb)
+              scripts/brew_check.sh style "$name" || exit $?
+              scripts/brew_check.sh install "$name" || exit $?
           done
