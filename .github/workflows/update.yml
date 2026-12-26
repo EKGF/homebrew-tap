@@ -23,18 +23,19 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      # Before the new formula: in a tap, this action resets the checkout.
+      - uses: Homebrew/actions/setup-homebrew@main
       - id: fetch
         env:
           GH_TOKEN: ${{ github.token }}
           TOOL: ${{ inputs.tool }}
         run: python3 scripts/fetch_formula.py "$TOOL"
-      - if: steps.fetch.outputs.version != ''
-        uses: Homebrew/actions/setup-homebrew@main
       - name: Check the style
         if: steps.fetch.outputs.version != ''
         env:
           TOOL: ${{ inputs.tool }}
-        run: scripts/brew_check.sh style "$TOOL"
+          VERSION: ${{ steps.fetch.outputs.version }}
+        run: scripts/brew_check.sh style "$TOOL" "$VERSION"
       - if: steps.fetch.outputs.version != ''
         uses: actions/upload-artifact@v7
         with:
@@ -55,15 +56,17 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      # Before the new formula: in a tap, this action resets the checkout.
+      - uses: Homebrew/actions/setup-homebrew@main
       - uses: actions/download-artifact@v8
         with:
           name: formula-${{ inputs.tool }}
           path: Formula
-      - uses: Homebrew/actions/setup-homebrew@main
       - name: Install and test the new formula
         env:
           TOOL: ${{ inputs.tool }}
-        run: scripts/brew_check.sh install "$TOOL"
+          VERSION: ${{ needs.fetch.outputs.version }}
+        run: scripts/brew_check.sh install "$TOOL" "$VERSION"
   commit:
     needs: [fetch, test]
     if: >-
