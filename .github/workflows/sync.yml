@@ -16,8 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Since 0.3.37.
           - tool: grapharch
-            tested-by-release: false
+            tested-by-release: true
           - tool: triplify
             tested-by-release: false
           - tool: graphfmt
