@@ -18,10 +18,20 @@ Upgrade with `brew upgrade ekgf/tap/<tool>`.
 
 Each tool's release job renders `<tool>.rb`, with the checksums of its release
 archives, and attaches it to the GitHub release. The [Sync formulae](.github/workflows/sync.yml)
-workflow copies it from the latest release into `Formula/` every hour, after `brew style`
-passes. A release can sync immediately with a `repository_dispatch` of type `sync-formulae`.
+workflow looks for a new release of each tool on a schedule. It commits the new formula to
+`Formula/` only after all of these checks pass:
 
-To add a tool, attach `<tool>.rb` to its releases and add its repository name to [`tools.txt`](tools.txt).
+1. The formula downloads exactly the archives of that release, and they have the stated checksums.
+2. `brew style` passes.
+3. `brew install` and `brew test` pass on macOS and on Linux, x86-64 and ARM64. A tool whose
+   release build already does this, on the machines that build it, is marked `tested-by-release`
+   and is not tested again here.
+
+If a check fails, or GitHub has no machine for it, users keep the previous version and the next
+sync tries again. A release can sync immediately with a `repository_dispatch` of type `sync-formulae`.
+
+To add a tool, attach `<tool>.rb` to its releases and add it to the list in
+[`sync.yml`](.github/workflows/sync.yml).
 
 ## License
 

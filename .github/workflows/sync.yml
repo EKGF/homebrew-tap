@@ -7,39 +7,26 @@ on:
   repository_dispatch:
     types: [sync-formulae]
 permissions:
-  contents: write
-  actions: write
-concurrency:
-  group: sync
+  contents: read
 jobs:
-  sync:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v7
-      - id: sync
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/sync.sh
-      - name: Check the formulae
-        if: steps.sync.outputs.changed != ''
-        run: |
-          taps="$(brew --repository)/Library/Taps/ekgf"
-          mkdir -p "$taps" && ln -sfn "$GITHUB_WORKSPACE" "$taps/homebrew-tap" || exit $?
-          # Newer Homebrew refuses formulae from untrusted taps; older has no `trust`.
-          brew trust ekgf/tap 2>/dev/null || true
-          brew style ekgf/tap || exit $?
-      - name: Commit
-        if: steps.sync.outputs.changed != ''
-        env:
-          CHANGED: ${{ steps.sync.outputs.changed }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Formula || exit $?
-          git commit -m "chore(formula): update ${CHANGED}" || exit $?
-          git push || exit $?
-      - name: Install and test the updated formulae
-        if: steps.sync.outputs.changed != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run test.yml --repo "$GITHUB_REPOSITORY" --ref main || exit $?
+  update:
+    name: ${{ matrix.tool }}
+    strategy:
+      # Every tool on its own: one that fails or waits does not hold up another.
+      fail-fast: false
+      matrix:
+        include:
+          - tool: grapharch
+            tested-by-release: false
+          - tool: triplify
+            tested-by-release: false
+          - tool: graphfmt
+            tested-by-release: false
+    concurrency:
+      group: sync-${{ matrix.tool }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/update.yml
+    with:
+      tool: ${{ matrix.tool }}
+      tested-by-release: ${{ matrix.tested-by-release }}

@@ -1,0 +1,98 @@
+name: Update one formula
+# The formula reaches main, and so the users, only after every check passed.
+# A run that got no machine leaves main as it is; the next sync tries again.
+on:
+  workflow_call:
+    inputs:
+      tool:
+        type: string
+        required: true
+      tested-by-release:
+        description: The tool's release build installs and tests it with Homebrew
+        type: boolean
+        required: true
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.fetch.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOOL: ${{ inputs.tool }}
+        run: python3 scripts/fetch_formula.py "$TOOL"
+      - if: steps.fetch.outputs.version != ''
+        uses: Homebrew/actions/setup-homebrew@main
+      - name: Check the style
+        if: steps.fetch.outputs.version != ''
+        env:
+          TOOL: ${{ inputs.tool }}
+        run: scripts/brew_check.sh style "$TOOL"
+      - if: steps.fetch.outputs.version != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: formula-${{ inputs.tool }}
+          path: Formula/${{ inputs.tool }}.rb
+          if-no-files-found: error
+          retention-days: 7
+  test:
+    needs: fetch
+    if: needs.fetch.outputs.version != '' && !inputs.tested-by-release
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: formula-${{ inputs.tool }}
+          path: Formula
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Install and test the new formula
+        env:
+          TOOL: ${{ inputs.tool }}
+        run: scripts/brew_check.sh install "$TOOL"
+  commit:
+    needs: [fetch, test]
+    if: >-
+      !cancelled() && needs.fetch.result == 'success' && needs.fetch.outputs.version != ''
+      && (needs.test.result == 'success' || (needs.test.result == 'skipped' && inputs.tested-by-release))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: formula-${{ inputs.tool }}
+          path: Formula
+      - name: Commit
+        env:
+          TOOL: ${{ inputs.tool }}
+          VERSION: ${{ needs.fetch.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "Formula/${TOOL}.rb" || exit $?
+          git commit -m "chore(formula): update ${TOOL} ${VERSION}" || exit $?
+          # Another tool's update may push at the same time.
+          for attempt in 1 2 3; do
+              git pull --rebase origin main || exit $?
+              git push origin HEAD:main && exit 0
+              printf 'push attempt %s failed\n' "$attempt" >&2
+          done
+          exit 1
