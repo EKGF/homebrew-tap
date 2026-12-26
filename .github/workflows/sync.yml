@@ -19,8 +19,9 @@ jobs:
           # Since 0.3.37.
           - tool: grapharch
             tested-by-release: true
+          # Since 0.3.24.
           - tool: triplify
-            tested-by-release: false
+            tested-by-release: true
           - tool: graphfmt
             tested-by-release: false
     concurrency:
