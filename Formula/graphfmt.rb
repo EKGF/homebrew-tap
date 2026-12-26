@@ -6,19 +6,19 @@ class Graphfmt < Formula
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.1/graphfmt-aarch64-apple-darwin.zip"
-      sha256 "1435c08b6b35f24696e922248e2affcec34d76841b8414d0c180a0deff59d388"
+      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.2/graphfmt-aarch64-apple-darwin.zip"
+      sha256 "9f2276ee23f78cf972124b6b0d61141573086c8ca773609173ca95ee271802aa"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.1/graphfmt-aarch64-unknown-linux-gnu.zip"
-      sha256 "376d219425d5b132df1cf3ee419b3165a29be4ba4895a8f6661ebc149f863911"
+      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.2/graphfmt-aarch64-unknown-linux-gnu.zip"
+      sha256 "ce17a5e41d84b95aae52fe57f888d8fb284c76f08a4372a08d52204a70001529"
     end
     on_intel do
-      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.1/graphfmt-x86_64-unknown-linux-gnu.zip"
-      sha256 "22e5b584bffffc22b4687e1a5cd476d57f89b0d7b1198ee6e4437b6bbb1c7f9e"
+      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.2/graphfmt-x86_64-unknown-linux-gnu.zip"
+      sha256 "0a3e564d7638e309c9a699205fc2655df8d66203f7ee7079ce3ee22800274169"
     end
   end
 
