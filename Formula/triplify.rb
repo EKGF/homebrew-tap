@@ -6,19 +6,19 @@ class Triplify < Formula
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/EKGF/triplify/releases/download/v0.3.24/triplify-aarch64-apple-darwin.zip"
-      sha256 "1dd0d786bb772d0ac161390fccc951e1d54430477ab0625bc473cdfe134342af"
+      url "https://github.com/EKGF/triplify/releases/download/v0.3.25/triplify-aarch64-apple-darwin.zip"
+      sha256 "e345b5ead1066014dd7e4876e781961412b834f119bfb490414540a0e0e64fde"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/EKGF/triplify/releases/download/v0.3.24/triplify-aarch64-unknown-linux-gnu.zip"
-      sha256 "3369e35f2a488cc1c7fc55b764875699a33a4a513ff25f9a5728251fa3f61089"
+      url "https://github.com/EKGF/triplify/releases/download/v0.3.25/triplify-aarch64-unknown-linux-gnu.zip"
+      sha256 "62cdf04cb22727892c5dee1d5c698335e938bd5ca3ab2e16d01818bf3ae9cfd3"
     end
     on_intel do
-      url "https://github.com/EKGF/triplify/releases/download/v0.3.24/triplify-x86_64-unknown-linux-gnu.zip"
-      sha256 "c93959f5288451e156b4b2e3816a129e5a3275e7beec8654990abc61c919c543"
+      url "https://github.com/EKGF/triplify/releases/download/v0.3.25/triplify-x86_64-unknown-linux-gnu.zip"
+      sha256 "0ae0fa58a1d88e76f12ffeb6e4e83e8e71f4fae0c8df370e5e37ec8df2cb9212"
     end
   end
 
