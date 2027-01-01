@@ -1,29 +1,30 @@
 class Graphfmt < Formula
-  desc "Formatter for graph files: RDF data, vocabularies and ontologies"
+  desc "Formatter and converter for graph files: RDF data and ontologies"
   homepage "https://ekgf.org/graphfmt/"
   license "MIT"
 
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.2/graphfmt-aarch64-apple-darwin.zip"
-      sha256 "9f2276ee23f78cf972124b6b0d61141573086c8ca773609173ca95ee271802aa"
+      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.3/graphfmt-aarch64-apple-darwin.zip"
+      sha256 "d3a9a5f73575d9266cce80dbb9259ea17d0b55aff8ed62ab2170314b5893c4c9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.2/graphfmt-aarch64-unknown-linux-gnu.zip"
-      sha256 "ce17a5e41d84b95aae52fe57f888d8fb284c76f08a4372a08d52204a70001529"
+      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.3/graphfmt-aarch64-unknown-linux-gnu.zip"
+      sha256 "2e120b05ea45dc41d2130aa9529103570587e77d7d5bbaab08583297eb431e00"
     end
     on_intel do
-      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.2/graphfmt-x86_64-unknown-linux-gnu.zip"
-      sha256 "0a3e564d7638e309c9a699205fc2655df8d66203f7ee7079ce3ee22800274169"
+      url "https://github.com/EKGF/graphfmt/releases/download/v0.0.3/graphfmt-x86_64-unknown-linux-gnu.zip"
+      sha256 "1bc790af7786e3825c8ab41afbb2b6cda1bef2d2e908af47dd34f232ec5ecbf0"
     end
   end
 
   def install
     bin.install "graphfmt"
+    prefix.install "THIRD-PARTY-LICENSES.txt"
   end
 
   test do
